@@ -1,0 +1,2030 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redragon K631 PRO — Lighting Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E11D48',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#9F1239',
+        'on-primary-container': '#FFE4E6',
+        'secondary': '#74D8BD',
+        'on-secondary': '#00382D',
+        'surface': '#121317',
+        'surface-container-low': '#181A20',
+        'surface-container': '#1E2028',
+        'surface-container-high': '#262933',
+        'on-surface': '#F3F4F6',
+        'on-surface-variant': '#9CA3AF',
+        'outline': '#4B5563',
+        'outline-variant': '#2E323D',
+        'success': '#34D399',
+        'on-success': '#022C22',
+        'warning': '#FBBF24',
+        'on-warning': '#451A03',
+        'error': '#F87171',
+        'on-error': '#450A0A',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Red Hat Text"', 'sans-serif'],
+        'body': ['"Radio Canada Big"', 'sans-serif'],
+        'label': ['"Radio Canada Big"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400;500;600&amp;family=Red+Hat+Text:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+
+    /* Hardware CSS Replica — Redragon K631 PRO 65% (68-Key) */
+    .k631-chassis {
+      --kb-bezel-top: #1c1e24;
+      --kb-bezel-bottom: #121317;
+      --kb-bezel-border: #2e323c;
+      --kb-plate: #08090c;
+      --kb-black-top: #262930;
+      --kb-black-base: #17191e;
+      --kb-red-top: #c2333d;
+      --kb-red-base: #8a1f27;
+      --kb-white-top: #e8ebef;
+      --kb-white-base: #c3c8d1;
+      --kb-brightness: 0.95;
+
+      background: linear-gradient(180deg, var(--kb-bezel-top) 0%, var(--kb-bezel-bottom) 100%);
+      border: 2px solid var(--kb-bezel-border);
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow:
+        0 28px 60px -15px rgba(0, 0, 0, 0.88),
+        0 8px 20px -4px rgba(0, 0, 0, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.7);
+      position: relative;
+      user-select: none;
+    }
+
+    .k631-plate {
+      background: var(--kb-plate);
+      border-radius: 6px;
+      padding: 6px;
+      box-shadow:
+        inset 0 3px 10px rgba(0, 0, 0, 0.9),
+        0 1px 0 rgba(255, 255, 255, 0.06);
+      display: grid;
+      grid-template-columns: repeat(64, minmax(0, 1fr));
+      gap: 4px;
+      position: relative;
+    }
+
+    .k631-key {
+      --rgb: #e11d48;
+      --key-top: var(--kb-black-top);
+      --key-base: var(--kb-black-base);
+      --key-sub: #868e9c;
+      --legend-lit: color-mix(in srgb, var(--rgb) 82%, #ffffff);
+      /* glow colour fades with the light: a 0-blur shadow in full colour
+         is a coloured copy of the legend, which made off keys look lit */
+      --rgb-glow: color-mix(in srgb, var(--rgb) calc(var(--kb-brightness) * 100%), transparent);
+      /* unlit legend: the keycap's legend colour in room light, darker
+         than the printed legend grey so an off key reads as off */
+      --legend-off: color-mix(in srgb, var(--key-sub) 62%, #000);
+
+      position: relative;
+      height: 56px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--key-top) 68%, #000) 0%, var(--key-base) 58%, color-mix(in srgb, var(--key-base) 72%, #000) 100%);
+      padding: 3px 5px 9px 5px;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      text-align: left;
+      transition: transform 60ms ease-out, box-shadow 80ms ease-out;
+      box-shadow:
+        0 0 calc(13px * var(--kb-brightness)) color-mix(in srgb, var(--rgb) 30%, transparent),
+        0 0 calc(26px * var(--kb-brightness)) color-mix(in srgb, var(--rgb) 14%, transparent),
+        0 4px 6px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.58);
+    }
+
+    .k631-key[data-role="red"] {
+      --key-top: var(--kb-red-top);
+      --key-base: var(--kb-red-base);
+      --key-sub: #e6a8ae;
+      --legend-lit: color-mix(in srgb, var(--rgb) 35%, #ffffff);
+    }
+
+    .k631-key[data-role="white"] {
+      --key-top: var(--kb-white-top);
+      --key-base: var(--kb-white-base);
+      --key-sub: #4b5563;
+      /* the LED shows through the legend at full colour (it was mixed with
+         near-black, so a lit Esc looked dull) */
+      --legend-lit: var(--rgb);
+    }
+
+    /* White keycaps (Esc, Space) share one look.  The cap is a slightly
+       darker white so the light shows on it; lit, the legend (Esc) or the
+       LED window (Space) takes the LED colour with a soft glow, and the cap
+       picks up a faint tint; off, the cap is a duller grey-white. */
+    .k631-key[data-role="white"] {
+      --key-top: color-mix(in srgb,
+                   color-mix(in srgb, var(--rgb) 14%, #d9dde3) calc(var(--kb-brightness) * 100%),
+                   #b8bec7);
+      --key-base: color-mix(in srgb,
+                   color-mix(in srgb, var(--rgb) 10%, #b3b9c3) calc(var(--kb-brightness) * 100%),
+                   #979eaa);
+      --white-glow: 0 0 calc(4px * var(--kb-brightness)) var(--rgb-glow),
+                    0 0 calc(9px * var(--kb-brightness)) color-mix(in srgb, var(--rgb-glow) 70%, transparent);
+      box-shadow:
+        0 0 calc(10px * var(--kb-brightness)) color-mix(in srgb, var(--rgb) 28%, transparent),
+        0 4px 6px rgba(0, 0, 0, 0.78),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        inset 0 -2px 0 rgba(0, 0, 0, 0.58);
+    }
+    .k631-key[data-role="white"] .k631-legend-main { text-shadow: var(--white-glow); }
+    .k631-key[data-role="white"] .k631-space-bar-line { box-shadow: var(--white-glow); }
+    .k631-key[data-role="white"]::before {
+      box-shadow:
+        inset 0 0 calc(6px * var(--kb-brightness)) color-mix(in srgb, var(--rgb) 30%, transparent),
+        inset 0 1px 1px rgba(255, 255, 255, 0.18),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.28),
+        0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Sculpted OEM keycap top dish — semi-soft chamfered edges & sloped front skirt */
+    .k631-key::before {
+      content: "";
+      position: absolute;
+      inset: 3px 5px 9px 5px;
+      border-radius: 3.5px;
+      background:
+        radial-gradient(120% 90% at 50% 42%, rgba(255, 255, 255, 0.05) 0%, rgba(0, 0, 0, 0.16) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(0, 0, 0, 0.08) 100%),
+        var(--key-top);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.18),
+        inset 0 -1px 2px rgba(0, 0, 0, 0.28),
+        0 1px 2px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+
+
+    .k631-key:hover {
+      transform: translateY(-1px);
+    }
+
+    .k631-key:active,
+    .k631-key.is-pressed {
+      transform: translateY(2px);
+      box-shadow:
+        0 0 calc(18px * var(--kb-brightness)) var(--rgb-glow),
+        0 1px 2px rgba(0, 0, 0, 0.85);
+    }
+
+    .k631-legend-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+      padding: 7px 2px 5px;
+      font-family: "Spline Sans Mono", monospace;
+      line-height: 1;
+      pointer-events: none;
+      text-align: center;
+    }
+
+    .k631-legend-wrap.is-single {
+      justify-content: flex-start;
+    }
+
+    /* Shine-through RGB legend */
+    .k631-legend-main {
+      font-size: 13.5px;
+      font-weight: 700;
+      /* lit colour fades into the keycap's unlit legend grey as brightness
+         drops: real backlighting stops contributing and room light takes
+         over, so it never reaches black */
+      color: color-mix(in srgb, var(--legend-lit) calc(var(--kb-label, var(--kb-brightness)) * 100%), var(--legend-off));
+      text-shadow: 0 0 calc(9px * var(--kb-brightness)) var(--rgb-glow);
+      letter-spacing: -0.03em;
+    }
+
+    .k631-legend-main.is-small {
+      font-size: 10.5px;
+      letter-spacing: -0.01em;
+    }
+
+    .k631-legend-pair {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0 3px;
+    }
+
+    .k631-legend-sub {
+      font-size: 8.5px;
+      font-weight: 600;
+      color: var(--key-sub);
+      text-shadow: none;
+      align-self: center;
+    }
+
+    .k631-space-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      padding: 0 18px;
+      pointer-events: none;
+    }
+
+    .k631-space-bar-line {
+      width: 48px;
+      height: 3px;
+      border-radius: 9999px;
+      /* the LED shining through the space bar: full colour when lit, the
+         keycap's dull legend grey when off */
+      background: color-mix(in srgb, var(--rgb) calc(var(--kb-label, var(--kb-brightness)) * 100%), var(--legend-off));
+      box-shadow: 0 0 calc(10px * var(--kb-brightness)) var(--rgb-glow);
+    }
+
+    .k631-space-icon {
+      position: absolute;
+      right: 18px;
+      font-size: 11px;
+      color: #4b5563;
+    }
+
+    .k631-led-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      transition: background-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    /* per-key selection */
+    .k631-key.is-selected { outline: 2px solid rgba(255,255,255,.92); outline-offset: 1px; z-index: 2; }
+    .k631-key.is-faded { opacity: .32; filter: saturate(.5) brightness(.75); }
+
+    /* full-width stage: the keyboard grows with the viewport */
+    .kb-stage { position: relative; width: 100%; }
+    #k631Chassis { width: 1060px; transform-origin: top left; }
+
+    /* colour wheel */
+    .color-wheel {
+      position: relative; width: 150px; height: 150px; flex: none;
+      touch-action: none; cursor: crosshair;
+      user-select: none; -webkit-user-select: none; -webkit-user-drag: none;
+    }
+    .color-wheel * { user-select: none; -webkit-user-select: none; -webkit-user-drag: none; }
+    .color-wheel .hue-ring {
+      position: absolute; inset: 0; border-radius: 50%;
+      background: conic-gradient(#ff0000, #ffff00, #00ff00, #00ffff, #0000ff, #ff00ff, #ff0000);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 15px), #000 calc(100% - 14px));
+              mask: radial-gradient(farthest-side, transparent calc(100% - 15px), #000 calc(100% - 14px));
+    }
+    .color-wheel .sv {
+      position: absolute; inset: 35px; border-radius: 0; overflow: hidden;
+      background:
+        linear-gradient(to top, #000 0%, rgba(0,0,0,0) 100%),
+        linear-gradient(to right, #fff 0%, hsl(var(--hue, 340) 100% 50%) 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+    }
+    .color-wheel .knob {
+      position: absolute; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px;
+      border-radius: 50%; border: 2px solid #fff;
+      box-shadow: 0 0 0 1px rgba(0,0,0,.55), 0 2px 5px rgba(0,0,0,.65);
+      pointer-events: none;
+    }
+
+    /* multicolour card — the board's 7-colour palette, cycling */
+    #multiSwatch .multi-strip {
+      background: linear-gradient(100deg, #FF3B3B 0%, #FFB000 18%, #FFE600 34%,
+                  #39D98A 50%, #38BDF8 66%, #7C6BFF 82%, #FF3CC7 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.18);
+    }
+    #multiSwatch[aria-pressed="true"] {
+      border-color: #E11D48;
+      box-shadow: 0 0 0 2px rgba(225,29,72,.30);
+    }
+    #customPresets .color-swatch { position: relative; }
+
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="w-full min-h-screen flex flex-col gap-gutter-lg px-gutter-lg py-gutter-md">
+
+    <!-- Top Studio Header -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+      <div class="flex items-center gap-gutter-md">
+        <div class="w-9 h-9 rounded bg-primary flex items-center justify-center text-on-primary font-headline font-bold text-title-sm">
+          K631
+        </div>
+        <div class="flex flex-col">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Redragon K631 PRO</h1>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">65% 3-Mode Wireless RGB Mechanical Keyboard</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <!-- Connectivity Mode Badge -->
+        <button id="modeBadge" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-surface-container-high text-secondary border border-outline-variant cursor-pointer">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">wifi</span>
+          <span id="modeBadgeText" data-design-text-token="mono-sm" class="font-mono text-mono-sm">2.4G · 1000Hz</span>
+        </button>
+
+        <span id="feedState" class="font-mono text-mono-sm text-primary" title="real-time event stream">● offline</span>
+        <span id="applyState" class="font-mono text-mono-sm text-outline">ready</span>
+        <button id="readBack" type="button" class="inline-flex items-center justify-center px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-outline font-label text-label-lg cursor-pointer" title="read the current effect from the keyboard">Read</button>
+        <!-- Primary Action -->
+        <button id="saveOnboard" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-xs rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change ease-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Apply to Keyboard</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 xl:grid-cols-[minmax(0,1fr)_380px] gap-gutter-lg items-start">
+    <main class="flex flex-col gap-gutter-sm min-w-0">
+      <!-- Centerpiece: Exact CSS 68-Key Redragon K631 PRO Replica -->
+      <div id="kbStage" class="kb-stage">
+        <div id="k631Chassis" class="k631-chassis" data-shell="obsidian">
+          <!-- 68-Key Switch Plate Matrix -->
+          <div id="keyboardMatrix" class="k631-plate" role="group" aria-label="Redragon K631 PRO 68-key layout"></div>
+        </div>
+      </div>
+
+      <!-- Subtle Keyboard Interaction Hint -->
+      <div class="flex flex-wrap items-center justify-between w-full px-1 gap-gutter-sm">
+        <span id="activeKeyTelemetry" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">
+          Click any keycap to trigger ripple or assign custom RGB · 68/68 keys mapped
+        </span>
+      </div>
+      <article class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between">
+          <h2 class="font-title text-title-sm text-on-surface">Macros</h2>
+          <span class="font-mono text-mono-sm text-on-surface-variant">FN2+7 record</span>
+        </header>
+        <div id="macroRows" class="grid grid-cols-1 md:grid-cols-2 gap-2 font-mono text-mono-sm">
+          <span class="text-on-surface-variant">open the UI through the daemon to edit</span>
+        </div>
+        <p class="text-outline text-[11px] leading-snug">letters, digits and space; saved on the board, unplug/replug to load.</p>
+      </article>
+    </main>
+
+    <!-- Control deck -->
+    <aside class="flex flex-col gap-gutter-md">
+      <!-- Effect Presets Card -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Lighting Effect</h2>
+          <div class="flex items-center gap-2">
+            <span id="effectStatus" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">—</span>
+          </div>
+        </header>
+        <div id="effectPresets" class="flex flex-wrap items-center gap-gutter-sm">
+          <button data-effect="wave" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="effect-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary border border-primary transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Rainbow Wave</span>
+          </button>
+          <button data-effect="breathing" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="effect-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Breathing</span>
+          </button>
+          <button data-effect="spectrum" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="effect-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Spectrum</span>
+          </button>
+          <button data-effect="static" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="effect-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Static</span>
+          </button>
+          <button data-effect="perkey" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="effect-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Per-Key Paint</span>
+          </button>
+          <button data-effect="off" data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" class="effect-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface hover:border-outline transition-colors duration-state-change ease-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">LED Off</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Color & Zone Card -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="title-sm" class="font-title text-title-sm text-on-surface">Color &amp; Zones</h2>
+          <span id="hexReadout" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">#E11D48</span>
+        </header>
+        <div class="flex items-start gap-gutter-md">
+          <div class="color-wheel" id="colorWheel" aria-label="Colour wheel">
+            <div class="hue-ring"></div>
+            <div class="sv" id="svArea"></div>
+            <div class="knob" id="hueKnob"></div>
+            <div class="knob" id="svKnob"></div>
+          </div>
+          <div class="flex flex-col gap-gutter-sm min-w-0 flex-1">
+            <label class="flex items-center gap-2">
+              <span class="font-mono text-mono-sm text-on-surface-variant">HEX</span>
+              <input id="hexInput" value="" placeholder="multicolour" spellcheck="false" autocomplete="off"
+                     class="w-full min-w-0 px-2 py-1 rounded bg-surface-container-high border border-outline-variant font-mono text-mono-sm text-on-surface">
+            </label>
+            <button id="multiSwatch" type="button" aria-pressed="false"
+                    title="Multicolour — the board cycles its 7-colour palette"
+                    class="flex items-center gap-2 w-full min-w-0 overflow-hidden px-2 py-1.5 rounded border border-outline-variant bg-surface-container-high hover:border-outline cursor-pointer text-left">
+              <span class="multi-strip h-4 w-9 rounded-sm shrink-0" aria-hidden="true"></span>
+              <span class="font-label text-label-sm text-on-surface whitespace-nowrap truncate min-w-0">Multicolour</span>
+              <span id="multiSwatchState" class="ml-auto font-mono text-mono-sm text-on-surface-variant whitespace-nowrap truncate min-w-0"></span>
+            </button>
+                        <!-- the board's 7 colours, in its own order (page C800, Fn+PgDn cycles them; multicolour comes after white) -->
+            <div class="grid grid-cols-7 gap-2" id="presets">
+              <button type="button" class="color-swatch aspect-square rounded-sm border-2 border-on-surface cursor-pointer" style="background:#FF0000" data-color="#FF0000" aria-label="Red" title="Red (board colour 0)"></button>
+              <button type="button" class="color-swatch aspect-square rounded-sm border border-outline-variant cursor-pointer" style="background:#0000FF" data-color="#0000FF" aria-label="Blue" title="Blue (board colour 1)"></button>
+              <button type="button" class="color-swatch aspect-square rounded-sm border border-outline-variant cursor-pointer" style="background:#00FF00" data-color="#00FF00" aria-label="Green" title="Green (board colour 2)"></button>
+              <button type="button" class="color-swatch aspect-square rounded-sm border border-outline-variant cursor-pointer" style="background:#FFFF00" data-color="#FFFF00" aria-label="Yellow" title="Yellow (board colour 3)"></button>
+              <button type="button" class="color-swatch aspect-square rounded-sm border border-outline-variant cursor-pointer" style="background:#FF00FF" data-color="#FF00FF" aria-label="Magenta" title="Magenta (board colour 4)"></button>
+              <button type="button" class="color-swatch aspect-square rounded-sm border border-outline-variant cursor-pointer" style="background:#00FFFF" data-color="#00FFFF" aria-label="Cyan" title="Cyan (board colour 5)"></button>
+              <button type="button" class="color-swatch aspect-square rounded-sm border border-outline-variant cursor-pointer" style="background:#FFFFFF" data-color="#FFFFFF" aria-label="White" title="White (board colour 6)"></button>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant">Custom</span>
+              <button id="saveColourBtn" type="button"
+                      class="font-label text-label-sm text-secondary hover:text-on-surface cursor-pointer">+ Save colour</button>
+            </div>
+            <div class="grid grid-cols-6 gap-2" id="customPresets"></div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-xs pt-1">
+          <button data-zone="wasd" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="zone-btn inline-flex items-center px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-outline cursor-pointer">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">WASD</span>
+          </button>
+          <button data-zone="arrows" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="zone-btn inline-flex items-center px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface border border-outline-variant hover:border-outline cursor-pointer">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Arrows</span>
+          </button>
+          <button data-zone="reset" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" type="button" class="zone-btn inline-flex items-center px-gutter-sm py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface hover:border-outline cursor-pointer">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Reset</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Brightness & Speed Sliders Card -->
+      <article data-component-id="card-outlined" data-component-type="card" data-component-variant="outlined" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-md">
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-xs w-full">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Brightness</span>
+            <span id="brightnessValue" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">90%</span>
+          </div>
+          <input id="brightnessSlider" type="range" min="0" max="100" value="90" step="5" class="w-full h-1.5 rounded-full bg-surface-container-high accent-primary cursor-pointer">
+        </label>
+
+        <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-xs w-full">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Effect Speed</span>
+            <span id="speedValue" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">3 / 5</span>
+          </div>
+          <input id="speedSlider" type="range" min="1" max="5" value="3" step="1" class="w-full h-1.5 rounded-full bg-surface-container-high accent-primary cursor-pointer">
+        </label>
+      </article>
+
+    </aside>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      // Exact 68-key Redragon K631 PRO 65% Layout matching reference photo (16u = 64 grid columns per row)
+      const ROWS = [
+        [
+          { id: 'esc', label: 'ESC', sub: '', cols: 4, role: 'white', small: true },
+          { id: '1', label: '1 !', sub: 'F1 G1', cols: 4 },
+          { id: '2', label: '2 @', sub: 'F2 G2', cols: 4 },
+          { id: '3', label: '3 #', sub: 'F3 G3', cols: 4 },
+          { id: '4', label: '4 $', sub: 'F4 G4', cols: 4 },
+          { id: '5', label: '5 %', sub: 'F5 G5', cols: 4, role: 'red' },
+          { id: '6', label: '6 ^', sub: 'F6 G6', cols: 4, role: 'red' },
+          { id: '7', label: '7 &', sub: 'F7 MR', cols: 4, role: 'red' },
+          { id: '8', label: '8 *', sub: 'F8', cols: 4, role: 'red' },
+          { id: '9', label: '9 (', sub: 'F9', cols: 4 },
+          { id: '0', label: '0 )', sub: 'F10', cols: 4 },
+          { id: 'minus', label: '- _', sub: 'F11', cols: 4 },
+          { id: 'equal', label: '= +', sub: 'F12', cols: 4 },
+          { id: 'backspace', label: '←', sub: 'REC', cols: 8, role: 'red' },
+          { id: 'del', label: 'DEL', sub: '↻', cols: 4, small: true }
+        ],
+        [
+          { id: 'tab', label: 'TAB', sub: '', cols: 6, role: 'red', small: true },
+          { id: 'q', label: 'Q', sub: 'BT1', cols: 4 },
+          { id: 'w', label: 'W', sub: 'BT2', cols: 4 },
+          { id: 'e', label: 'E', sub: 'BT3', cols: 4 },
+          { id: 'r', label: 'R', sub: '2.4G', cols: 4 },
+          { id: 't', label: 'T', sub: '', cols: 4 },
+          { id: 'y', label: 'Y', sub: '', cols: 4 },
+          { id: 'u', label: 'U', sub: '', cols: 4 },
+          { id: 'i', label: 'I', sub: '', cols: 4 },
+          { id: 'o', label: 'O', sub: '', cols: 4 },
+          { id: 'p', label: 'P', sub: '', cols: 4 },
+          { id: 'lbracket', label: '[ {', sub: 'HOME', cols: 4 },
+          { id: 'rbracket', label: '] }', sub: 'END', cols: 4 },
+          { id: 'backslash', label: '\\ |', sub: '', cols: 6 },
+          { id: 'tilde', label: '` ~', sub: '', cols: 4, role: 'red', small: true }
+        ],
+        [
+          { id: 'caps', label: 'CAPSLK', sub: '', cols: 7, role: 'red', small: true },
+          { id: 'a', label: 'A', sub: '', cols: 4 },
+          { id: 's', label: 'S', sub: '', cols: 4 },
+          { id: 'd', label: 'D', sub: '', cols: 4 },
+          { id: 'f', label: 'F', sub: '', cols: 4 },
+          { id: 'g', label: 'G', sub: '', cols: 4 },
+          { id: 'h', label: 'H', sub: '', cols: 4 },
+          { id: 'j', label: 'J', sub: '', cols: 4 },
+          { id: 'k', label: 'K', sub: '', cols: 4 },
+          { id: 'l', label: 'L', sub: '', cols: 4 },
+          { id: 'semi', label: '; :', sub: 'PRTSC', cols: 4 },
+          { id: 'quote', label: "' \"", sub: 'INSERT', cols: 4 },
+          { id: 'enter', label: '↵', sub: '', cols: 9, role: 'red' },
+          { id: 'pgup', label: 'PGUP', sub: 'M', cols: 4, role: 'red', small: true }
+        ],
+        [
+          { id: 'lshift', label: 'SHIFT', sub: '', cols: 9, role: 'red', small: true },
+          { id: 'z', label: 'Z', sub: '🔇', cols: 4 },
+          { id: 'x', label: 'X', sub: '🔉', cols: 4 },
+          { id: 'c', label: 'C', sub: '🔊', cols: 4 },
+          { id: 'v', label: 'V', sub: '■', cols: 4 },
+          { id: 'b', label: 'B', sub: '⏮', cols: 4 },
+          { id: 'n', label: 'N', sub: '⏯', cols: 4 },
+          { id: 'm', label: 'M', sub: '⏭', cols: 4 },
+          { id: 'comma', label: ', <', sub: '', cols: 4 },
+          { id: 'period', label: '. >', sub: '', cols: 4 },
+          { id: 'slash', label: '/ ?', sub: '', cols: 4 },
+          { id: 'rshift', label: 'SHIFT', sub: '', cols: 7, role: 'red', small: true },
+          { id: 'up', label: '↑', sub: '☀▲', cols: 4 },
+          { id: 'pgdn', label: 'PGDN', sub: 'C→', cols: 4, role: 'red', small: true }
+        ],
+        [
+          { id: 'lctrl', label: 'CTRL', sub: '', cols: 5, role: 'red', small: true },
+          { id: 'win', label: 'WIN', sub: '', cols: 5, role: 'red', small: true },
+          { id: 'lalt', label: 'ALT', sub: '', cols: 5, role: 'red', small: true },
+          { id: 'space', label: '', sub: '', cols: 25, role: 'white', isSpace: true },
+          { id: 'ralt', label: 'ALT', sub: '', cols: 4, role: 'red', small: true },
+          { id: 'fn', label: 'FN', sub: 'FN1', cols: 4, role: 'red', small: true },
+          { id: 'fn2', label: '≡', sub: 'FN2', cols: 4, role: 'red', small: true },
+          { id: 'left', label: '←', sub: '▼', cols: 4 },
+          { id: 'down', label: '↓', sub: '☀▼', cols: 4 },
+          { id: 'right', label: '→', sub: '▲', cols: 4 }
+        ]
+      ];
+
+      const matrix = document.getElementById('keyboardMatrix');
+      const chassis = document.getElementById('k631Chassis');
+      const activeKeyTelemetry = document.getElementById('activeKeyTelemetry');
+      const effectStatus = document.getElementById('effectStatus');
+      const hexReadout = document.getElementById('hexReadout');
+      const brightnessSlider = document.getElementById('brightnessSlider');
+      const brightnessValue = document.getElementById('brightnessValue');
+      const speedSlider = document.getElementById('speedSlider');
+      const speedValue = document.getElementById('speedValue');
+      const customColorPicker = document.getElementById('customColorPicker');
+      const modeBadge = document.getElementById('modeBadge');
+      const modeBadgeText = document.getElementById('modeBadgeText');
+
+      let currentEffect = 'rainbow';
+      let activeColor = '#E11D48';
+      let multicolour = true;    /* board palette slot 7, cycles all 7 colours; the default */
+      let brightness = 0.95;
+      let speed = 3;
+      let perKeyColors = {};
+      const selection = new Set();
+      const currentColors = {};
+      const currentFrame = {};
+      let rippleOrigin = null;
+      const keyElements = [];
+
+      // Build 68 keycaps
+      ROWS.forEach((row, rIdx) => {
+        let colCursor = 0;
+        row.forEach((key) => {
+          const btn = document.createElement('div');
+          btn.setAttribute('role', 'button');
+          btn.tabIndex = 0;
+          btn.className = 'k631-key';
+          btn.style.gridColumn = `span ${key.cols} / span ${key.cols}`;
+          btn.dataset.keyId = key.id;
+          if (key.role) btn.dataset.role = key.role;
+          btn.setAttribute('aria-label', key.label || 'Space');
+          btn.addEventListener('keydown', (ev) => {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+              ev.preventDefault();
+              btn.click();
+            }
+          });
+
+          const xCenter = colCursor + key.cols / 2;
+          const yCenter = rIdx + 0.5;
+          colCursor += key.cols;
+
+          if (key.isSpace) {
+            const spaceWrap = document.createElement('div');
+            spaceWrap.className = 'k631-space-wrap';
+            const line = document.createElement('div');
+            line.className = 'k631-space-bar-line';
+            const icon = document.createElement('span');
+            icon.className = 'k631-space-icon';
+            icon.textContent = '☀';
+            spaceWrap.appendChild(line);
+            spaceWrap.appendChild(icon);
+            btn.appendChild(spaceWrap);
+          } else {
+            const wrap = document.createElement('div');
+            wrap.className = 'k631-legend-wrap' + (key.sub ? '' : ' is-single');
+            const main = document.createElement('span');
+            main.className = 'k631-legend-main' + (key.small ? ' is-small' : '');
+            if (key.label.includes(' ')) {
+              const parts = key.label.split(' ');
+              main.classList.add('k631-legend-pair');
+              const leftChar = document.createElement('span');
+              leftChar.textContent = parts[0];
+              const rightChar = document.createElement('span');
+              rightChar.textContent = parts[1];
+              main.appendChild(leftChar);
+              main.appendChild(rightChar);
+            } else {
+              main.textContent = key.label;
+            }
+            wrap.appendChild(main);
+            if (key.sub) {
+              const sub = document.createElement('span');
+              sub.className = 'k631-legend-sub';
+              sub.textContent = key.sub;
+              wrap.appendChild(sub);
+            }
+            btn.appendChild(wrap);
+          }
+
+          btn.addEventListener('click', () => {
+            if (currentEffect === 'perkey') {
+              toggleSelection(key.id);
+            } else if (currentEffect === 'blink') {
+              triggerFlash(xCenter, yCenter);
+              activeKeyTelemetry.textContent = `Key ${key.label || 'SPACE'} · Flash away — horizontal band`;
+            } else {
+              rippleOrigin = { x: xCenter, y: yCenter, start: performance.now() };
+              activeKeyTelemetry.textContent = `Key ${key.label || 'SPACE'} triggered · Effect: ${currentEffect.toUpperCase()}`;
+            }
+          });
+
+          matrix.appendChild(btn);
+          keyElements.push({ el: btn, id: key.id, slot: SLOTS[key.id], x: xCenter, y: yCenter });
+        });
+      });
+
+      function hslToHex(h, s, l) {
+        s /= 100;
+        l /= 100;
+        const k = (n) => (n + h / 30) % 12;
+        const a = s * Math.min(l, 1 - l);
+        const f = (n) => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+        const toHex = (x) => Math.round(x * 255).toString(16).padStart(2, '0');
+        return `#${toHex(f(0))}${toHex(f(8))}${toHex(f(4))}`.toUpperCase();
+      }
+
+      // ---------------------------------------------------------------- effects
+      // Mirrors the board's own LedOpt1..21 table from the driver's Cfg.ini.
+      const nx = (k) => k.x / 64;
+      const ny = (k) => k.y / 5;
+
+      // Animation paths extracted from the vendor driver's Cartoon/*_unit.txt.
+      // CARTOON is filled in by ui/build.py as name -> units -> [slot, ...].
+      const CARTOON = /*__CARTOON__*/ {};
+      const PATH = {};
+      for (const [name, units] of Object.entries(CARTOON)) {
+        const map = {};
+        units.forEach((group, ui) => {
+          group.forEach((slot, pi) => {
+            map[slot] = {
+              u: units.length > 1 ? ui / (units.length - 1) : 0,
+              p: group.length > 1 ? pi / (group.length - 1) : 0,
+            };
+          });
+        });
+        PATH[name] = map;
+      }
+      const U = (k, name) => (PATH[name] && PATH[name][k.slot] ? PATH[name][k.slot].u : nx(k));
+      const P = (k, name) => (PATH[name] && PATH[name][k.slot] ? PATH[name][k.slot].p : ny(k));
+      const HAS = (k, name) => !!(PATH[name] && PATH[name][k.slot]);
+      const rnd = (seed) => {
+        const x = Math.sin(seed * 127.1) * 43758.5453;
+        return x - Math.floor(x);
+      };
+      const baseHue = () => hexToHsv(activeColor).h / 360;
+      const hue01 = (h) => hsvToHex((((h % 1) + 1) % 1) * 360, 1, 1);
+      const fxstate = { flashes: [] };
+
+      /* multicolour: the board gives every key a fixed colour from its
+         7-entry palette (0xC800) instead of one brush colour. */
+      const MULTI_PALETTE = ['#FF0000', '#0000FF', '#00FF00', '#FFFF00',
+                             '#FF00FF', '#00FFFF', '#FFFFFF'];
+      function slotHash(slot, seed) {
+        let x = ((slot + 1) ^ Math.imul(seed || 0, 2654435761)) >>> 0;
+        x = Math.imul(x, 2654435761) >>> 0;
+        x ^= x >>> 13;
+        x = Math.imul(x, 1274126177) >>> 0;
+        x ^= x >>> 16;
+        return x >>> 0;
+      }
+      function keyPaletteColor(k, seed) {
+        return MULTI_PALETTE[slotHash(k.slot, seed || 0) % 7];
+      }
+
+      /* Mode 9's map is built step by step: each speed keeps most of the
+         previous arrangement and re-colours about a fifth of the keys, which
+         is how the board behaves when the speed changes.  Cached per speed. */
+      const SHADOW_MAP_CACHE = {};
+      function shadowMap(speed) {
+        if (!SHADOW_MAP_CACHE[speed]) {
+          const map = {};
+          for (const k of keyElements) {
+            let c = slotHash(k.slot, 1) % 7;
+            for (let s = 2; s <= speed; s++) {
+              const h = slotHash(k.slot, s * 31 + 7);
+              if (h % 100 < 18) c = (c + 1 + ((h >>> 8) % 6)) % 7;
+            }
+            map[k.slot] = MULTI_PALETTE[c];
+          }
+          SHADOW_MAP_CACHE[speed] = map;
+        }
+        return SHADOW_MAP_CACHE[speed];
+      }
+
+      // Flash away is typing-reactive: a keypress lights its row horizontally
+      // and fades.  Clicks on the virtual keyboard and real typing in the page
+      // both trigger it.
+      /* every key the board detects - plain keys, Fn / FN2, the second key of
+         an Fn combo - fires the key-reactive effects, as on the board */
+      function keyReact(id) {
+        const k = keyById[id];
+        if (!k) return;
+        if (currentEffect === 'blink') triggerFlash(k.x, k.y);
+        else if (currentEffect === 'waves') {
+          fxstate.ripples = (fxstate.ripples || []).filter(r => fxstate.realT - r.t < 3);
+          fxstate.ripples.push({ x: k.x, y: k.y, t: fxstate.realT });
+        } else if (currentEffect === 'reactive') {
+          fxstate['r' + id] = fxstate.realT;            // time of the press
+          /* multicolour: every press picks a random board palette colour */
+          const P = K631.PALETTE[Math.floor(Math.random() * K631.PALETTE.length)];
+          fxstate['rc' + id] = '#' + P.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+        else if (currentEffect === 'shadow') fxstate['s' + id] = Infinity;   // dark while held
+        else if (currentEffect === 'perfect' && TABLES[id] != null) {
+          fxstate.crosses = (fxstate.crosses || []).filter(c => fxstate.realT - c.t < 3);
+          fxstate.crosses.push({ row: Math.floor(TABLES[id] / 21), col: TABLES[id] % 21, t: fxstate.realT, seed: Math.random() * 1000 });
+        }
+      }
+      /* key let go: Shadow's key starts coming back from here */
+      function keyRelease(id) {
+        if (fxstate['s' + id] === Infinity) fxstate['s' + id] = fxstate.realT;
+      }
+      function triggerFlash(x, y, delay){
+        const fire = () => {
+          fxstate.flashes.push({ row: Math.round(y - 0.5), col: x, start: performance.now() });
+          if (fxstate.flashes.length > 16) fxstate.flashes.shift();
+        };
+        if (delay) setTimeout(fire, delay); else fire();
+      }
+      function demoFlash(){
+        const counts = {};
+        keyElements.forEach(k => {
+          const r = Math.round(k.y - 0.5);
+          counts[r] = (counts[r] || 0) + 1;
+        });
+        const row = Number(Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0]);
+        const keys = keyElements.filter(k => Math.round(k.y - 0.5) === row);
+        if (keys.length) {
+          const k = keys[Math.floor(keys.length / 2)];
+          triggerFlash(k.x, k.y);
+        }
+      }
+
+      const FX = {
+        static:      { label: 'Fixed on',        fn: (k, t, sp) => [activeColor, 1] },
+        /* measured on the board (camera): linear fade 0 -> full -> 0, one
+           pulse every 0.0633 s * (T + 11.3), T = MODE_TIMING.breathing[speed] */
+        breathing:   { label: 'Respire',     fn: () => {
+          const ph = (fxstate.realT / cyclePeriod('breathing', 0.0633)) % 1;
+          return [activeColor, 1 - Math.abs(2 * ph - 1)];
+        } },
+        /* board mode 3, seen on camera: every key the same colour, the hue
+           turns red -> magenta -> blue -> cyan -> green -> yellow, one turn
+           every 3.5 s at speed 4 (other speeds: the breathing ratio) */
+        rainbow:     { label: 'Rainbow',       fn: () => {
+          const period = cyclePeriod('rainbow', 3.5 / (30 + STEP_EXTRA));
+          return [hue01(1 - (fxstate.realT / period) % 1, 1, 1), 1];
+        } },
+        rainbowWave: { label: 'Rainbow Wave',  fn: (k, t, sp) => [hue01((U(k, 'stream_unit') - t * 0.25 * sp) % 1, 1, 1), 1] },
+        spectrum:    { label: 'Spectrum',      fn: (k, t, sp) => [hue01((t * 0.12 * sp) % 1, 1, 1), 1] },
+        blink:       { label: 'Flash away', fn: (k, t, sp) => {
+          const now = performance.now();
+          const row = Math.round(k.y - 0.5);
+          const speed = Math.max(1, Math.min(5, fxstate.uiSpeed));
+          const life = 0.75 + (5 - speed) * 0.05;
+          const travel = 10 + speed * 2;            // keys per second
+          let b = 0;
+          for (const f of fxstate.flashes) {
+            if (f.row !== row) continue;
+            const age = (now - f.start) / 1000;
+            if (age > life) continue;
+            const d = Math.abs(k.x - f.col) / 4;   // key widths, not grid units
+            const fade = 1 - age / life;
+            const pop = Math.exp(-d * d * 2.4) * Math.max(0, 1 - age / 0.30);
+            const r = age * travel;                  // one wavefront, once
+            const packet = Math.exp(-Math.pow((d - r) / 1.8, 2));
+            const onset = Math.min(1, age / 0.10);
+            b = Math.max(b, pop + 0.95 * packet * fade * onset);
+          }
+          return [activeColor, 0.02 + 0.98 * Math.min(1, b)];
+        } },
+
+        raindrops:   { label: 'Raindrops', fn: (k, t, sp) => {
+          const u = U(k, 'stream_unit'), p = P(k, 'stream_unit');
+          const ph = rnd(u * 127.1) * 1.4;
+          const y = ((t * 0.4 * sp + ph) % 1.4) - 0.2;
+          const f = Math.max(0, 1 - Math.abs(p - y) * 9);
+          return [activeColor, 0.03 + 0.97 * f * f];
+        } },
+        rainbowWheel:{ label: 'Rainbow wheel', fn: (k, t, sp) => {
+          return [hue01((U(k, 'wheel_unit') + t * 0.08 * sp) % 1, 1, 1), 1];
+        } },
+        /* board mode 7, seen on camera 2026-12-07: dark until a key is
+           pressed; each press sends one ring out from that key (palette
+           colours in multicolour).  The ring stays full brightness all the
+           way to the edge; behind it the light fades out like a trail. */
+        waves:       { label: 'Ripples shining', fn: (k) => {
+          const now = fxstate.realT;
+          /* camera 2026-12-07, speed 0: the ring crosses LCtrl -> Del
+             (~15 keys) in 0.8 s and each key stays lit ~0.45 s; speed 4
+             looked right at ~23 keys/s, so speed barely changes it */
+          const travel = 19 + (speed - 1);           // keys/s, UI speed 1..5
+          let b = 0;
+          for (const r of fxstate.ripples || []) {
+            const age = now - r.t;
+            if (age < 0) continue;
+            const d = Math.hypot((k.x - r.x) / 4, k.y - r.y);   // in keys
+            const front = age * travel, gap = front - d;   // > 0: behind the ring
+            /* the ring is full brightness; behind it (towards the centre)
+               the light fades out like a trail; ahead of it, dark */
+            const v = gap < 0 ? Math.exp(-Math.pow(gap / 0.6, 2)) : Math.exp(-gap / 4.5);
+            b = Math.max(b, v);
+          }
+          return [activeColor, b];
+        } },
+        stars:       { label: 'Stars twinkle', fn: (k, t, sp) => {
+          const id = k.id;
+          let d = (fxstate[id] || 0) * 0.93;
+          if (Math.random() < 0.008 * sp) d = 1;
+          fxstate[id] = d;
+          return [activeColor, 0.03 + 0.97 * d];
+        } },
+        shadow:      { label: 'Shadow disappear', fn: (k, t, sp) => {
+          /* The board's mode 9: every key holds one colour (multicolour: a
+             speed change re-colours part of the arrangement).  A pressed key
+             goes dark while held; from release it comes back: camera 2026-12-07, Space at
+             the slowest and fastest speed - the same at both: ~50% after
+             0.3 s, ~88% after 1 s, full after ~1.3 s (1 - e^(-t/0.45)). */
+          const speed = Math.max(1, Math.min(5, Math.round(fxstate.uiSpeed)));
+          const hit = fxstate['s' + k.id];
+          let b = 1;
+          if (hit != null) {
+            const age = hit === Infinity ? 0 : fxstate.realT - hit;   // held: dark
+            b = age < 0.07 ? 0 : 1 - Math.exp(-(age - 0.07) / 0.45);
+            if (age > 2.5) { b = 1; delete fxstate['s' + k.id]; }
+          }
+          return [multicolour ? shadowMap(speed)[k.slot] : activeColor, b];
+        } },
+        /* board mode 10, camera 2026-12-07 (dark room): the snake walks the
+           firmware's 21 x 6 per-key grid (keys.json `table` = row*21 + col;
+           row 0 and columns 15-20 have no LEDs), zig-zagging: row 0 left,
+           row 1 right, ... row 5 right, row 4 left ... back to row 0.  That is
+           why it vanishes for a while past the right edge and next to the
+           Esc row, and turns at once on the left.  One cycle = 210 steps:
+           9.47 s at speed 0, 4.13 s at speed 4 (= 1.9 + 0.089 * T s,
+           T = 85/70/55/40/25 firmware timing).  ~6 keys long. */
+        snake:       { label: 'Retro snake', fn: (k) => {
+          const tab = TABLES[k.id];
+          if (tab == null) return [activeColor, 0];
+          const T = MODE_TIMING.snake[speed - 1];
+          const stepT = (1.9 + 0.089 * T) / 210;
+          const s = Math.floor(fxstate.realT / stepT);
+          const ROWS = [0, 1, 2, 3, 4, 5, 4, 3, 2, 1];
+          const at = (st) => {                  // grid index of the head at step st
+            const tr = Math.floor(st / 21) % 10, pos = st % 21;
+            const col = tr % 2 === 0 ? 20 - pos : pos;   // even traversals go left
+            return ROWS[tr] * 21 + col;
+          };
+          const LEN = 6;
+          for (let d = 0; d < LEN; d++) if (at(s - d + 2100) === tab) return [activeColor, 1 - d / LEN];
+          return [activeColor, 0];
+        } },
+        neonFlow:    { label: 'Neon stream', fn: (k, t, sp) => {
+          const f = 0.5 + 0.5 * Math.sin(U(k, 'stream_unit') * Math.PI * 3 - t * 2 * sp);
+          return [hue01((baseHue() + 0.42 + f * 0.16) % 1, 1, 1), 1];
+        } },
+        reactive:    { label: 'Reaction', fn: (k, t, sp) => {
+          const id = k.id;
+          /* camera 2026-12-07: a press lights the key fully, it holds, then
+             fades out quickly; total 1.55 s at speed 0, 0.55 s at speed 4
+             (= 0.336 + 0.0143 * T, T = firmware timing 85..15), ~74% held */
+          const at = fxstate['r' + id];
+          let d = 0;
+          if (at != null) {
+            const total = 0.336 + 0.0143 * MODE_TIMING.reactive[speed - 1];
+            const age = fxstate.realT - at, hold = 0.74 * total;
+            d = age < hold ? 1 : Math.max(0, 1 - (age - hold) / (total - hold));
+          }
+          return [multicolour ? (fxstate['rc' + id] || activeColor) : activeColor, d];
+        } },
+        /* board mode 13, camera 2026-12-07 (dark room): one key lit per
+           column, its row following a sine - mirrored around the centre of
+           the board (B / the space bar's LED), moving outward.  The curve
+           moves one wavelength every 1.33 s at speed 0, 0.53 s at speed 4
+           (= 0.197 + 0.0133 * T); in multicolour the whole curve changes to
+           the next palette colour ~7 times per wavelength. */
+        sineWave:    { label: 'Sine wave', fn: (k) => {
+          const tab = TABLES[k.id];
+          if (tab == null) return [activeColor, 0];
+          const row = Math.floor(tab / 21);                  // 1..5 = Esc row .. Ctrl row
+          const mid = keyById.b ? keyById.b.x : k.x;
+          const dist = Math.abs(k.x - mid) / 4;              // keys from the centre
+          const P = 0.197 + 0.0133 * MODE_TIMING.sineWave[speed - 1];
+          const ph = fxstate.realT / P;
+          const want = 3 + 2 * Math.sin(2 * Math.PI * (dist / 8 - ph));
+          let color = activeColor;
+          if (multicolour) {
+            const c = K631.PALETTE[Math.floor(ph * 7) % 7];
+            color = '#' + c.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+          }
+          return [color, Math.abs(row - want) < 0.5 ? 1 : 0];
+        } },
+        /* board mode 14, camera 2026-12-07 (dark room): a ~6-column band,
+           full height, ping-pongs across the firmware's 21-column grid (its
+           centre goes 0 .. 20, so it hides past the right edge); one cycle
+           1.87 s at speed 0, 0.80 s at speed 4 (= 0.05 + 0.0214 * T,
+           T = 85/70/55/45/35); multicolour: next palette colour each cycle */
+        sweep:       { label: 'Retinue scanning', fn: (k) => {
+          const tab = TABLES[k.id];
+          if (tab == null) return [activeColor, 0];
+          const col = tab % 21;
+          const P = 0.05 + 0.0214 * MODE_TIMING.sweep[speed - 1];
+          const ph = fxstate.realT / P;
+          const f = ph % 1, centre = 20 * (f < 0.5 ? f * 2 : 2 - f * 2);
+          const d = Math.abs(col - centre);
+          const b = d <= 2.5 ? 1 : Math.max(0, 1 - (d - 2.5));
+          let color = activeColor;
+          if (multicolour) {
+            const c = K631.PALETTE[Math.floor(ph) % 7];
+            color = '#' + c.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+          }
+          return [color, b];
+        } },
+        /* board mode 15, camera 2026-12-07 (dark room): every key fully lit;
+           a rainbow laid out around the centre of the board turns, so each
+           key cycles red -> yellow -> green -> blue; one turn 6.95 s at
+           speed 0, 3.19 s at speed 4 (= 1.62 + 0.0627 * T, T = 85..25) */
+        windmill:    { label: 'Rotating windmill', fn: (k) => {
+          const cx = keyById.h ? keyById.h.x : 30, cy = keyById.h ? keyById.h.y : 2.5;
+          const ang = Math.atan2(k.y - cy, (k.x - cx) / 4) / (2 * Math.PI);   // -0.5..0.5
+          const P = 1.62 + 0.0627 * MODE_TIMING.windmill[speed - 1];
+          return [hue01(((ang + fxstate.realT / P) % 1 + 1) % 1, 1, 1), 1];
+        } },
+        /* board mode 16, camera 2026-12-07 (dark room): every key fully lit,
+           horizontal rainbow bands moving straight down (~40 deg of hue per row, ~11 per column); each key
+           steps red -> magenta -> blue -> cyan -> green -> yellow; one full
+           cycle 5.72 s at speed 0, 1.16 s at speed 4 (= 0.095 * T,
+           T = 60/45/30/21/12) */
+        waterfall:   { label: 'Colorful waterfall', fn: (k) => {
+          const tab = TABLES[k.id];
+          const row = tab == null ? k.y : Math.floor(tab / 21), col = tab == null ? k.x / 4 : tab % 21;
+          const P = 0.095 * MODE_TIMING.waterfall[speed - 1];
+          const h = -fxstate.realT / P + row * 0.11;   // horizontal bands moving straight down (user's call)
+          return [hue01(((h % 1) + 1) % 1, 1, 1), 1];
+        } },
+        /* board mode 17, camera 2026-12-07 (dark room): every key fully lit,
+           rainbow rings blooming out of the middle of the board (between
+           H and B), flattened sideways: 0.06 of the hue wheel per key
+           across, 0.025 per row (front-on camera, phase map); each key steps red -> magenta
+           -> blue -> cyan -> green -> yellow; one cycle 5.72 s at speed 0,
+           1.16 s at speed 4 (= 0.095 * T, T = 60/45/30/21/12, same as
+           waterfall) */
+        flowers:     { label: 'Blossoming', fn: (k) => {
+          const c = keyById.h || { x: k.x, y: k.y };
+          const dx = Math.abs(k.x - c.x) / 4, dy = Math.abs(k.y - (c.y + 0.5));
+          const P = 0.095 * MODE_TIMING.flowers[speed - 1];
+          const h = -fxstate.realT / P + Math.hypot(dx * 0.06, dy * 0.025);
+          return [hue01(((h % 1) + 1) % 1, 1, 1), 1];
+        } },
+        /* board mode 18, camera 2026-12-07 (front-on): lights wash in and
+           out from the middle of the board (r = distance from the centre
+           column).  Per cycle: full board -> goes dark from the centre out ->
+           about half the keys light again from the middle in -> the edges go
+           dark, only the centre stays -> lights spread back out to the full
+           board.  One cycle 3.87 s at speed 0, 1.20 s at speed 4
+           (= 0.09 + 0.0445 * T, T = 85..25).  Multicolour: every key a
+           random palette colour, new for each wave. */
+        storm:       { label: 'Rotating storm', fn: (k) => {
+          const c = keyById.h || k;
+          const r = Math.min(1, Math.hypot((k.x - c.x) / 4 / 7.5, (k.y - c.y) / 8));
+          const P = 0.09 + 0.0445 * MODE_TIMING.storm[speed - 1];
+          const cyc = fxstate.realT / P, u = cyc % 1;
+          let on;
+          if (u < 0.2) on = r > u / 0.2;                                    // dark from the centre out
+          else if (u < 0.25) on = false;
+          else if (u < 0.45) on = r < 0.6 && r > 0.6 * (1 - (u - 0.25) / 0.15) && rnd(k.x * 7.1 + k.y * 3.7 + Math.floor(cyc)) > 0.5;
+          else if (u < 0.58) on = r < 1 - 0.8 * (u - 0.45) / 0.13 && (r < 0.2 || rnd(k.x * 7.1 + k.y * 3.7 + Math.floor(cyc)) > 0.5);
+          else if (u < 0.75) on = r < 0.2;                                  // only the centre
+          else if (u < 0.95) on = r < 0.2 + 0.8 * (u - 0.75) / 0.2;         // spreads back out
+          else on = true;
+          let color = activeColor;
+          if (multicolour) {
+            const pc = K631.PALETTE[Math.floor(rnd(k.x * 5.3 + k.y * 11.9 + Math.floor(cyc * 2)) * 7) % 7];
+            color = '#' + pc.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+          }
+          return [color, on ? 1 : 0];
+        } },
+        /* board mode 19, camera 2026-12-07 (front-on): two wide lit blocks
+           (~40% of the board each) slide in from the two edges, meet in the
+           middle and slide back out, mirrored; centre dark when they are
+           apart, edges dark when they collide.  One in-and-out 1.58 s at
+           speed 0, 0.40 s at speed 4 (= 0.0197 * T - 0.09, T = 85..25).
+           Multicolour: every key a random palette colour per collision. */
+        collision:   { label: 'Collision', fn: (k) => {
+          const L = keyById.esc ? keyById.esc.x : 0, R = keyById.del ? keyById.del.x : 60;
+          const u = (k.x - L) / ((R - L) || 1);
+          const P = Math.max(0.2, 0.0197 * MODE_TIMING.collision[speed - 1] - 0.09);
+          const cyc = fxstate.realT / P;
+          const c = 0.2 + 0.24 * (1 - Math.cos(2 * Math.PI * cyc)) / 2;    // left block centre
+          const d = Math.min(Math.abs(u - c), Math.abs(u - (1 - c)));
+          let color = activeColor;
+          if (multicolour) {
+            const pc = K631.PALETTE[Math.floor(rnd(k.x * 5.3 + k.y * 11.9 + Math.floor(cyc)) * 7) % 7];
+            color = '#' + pc.map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+          }
+          return [color, d < 0.2 ? 1 : 0];
+        } },
+        /* board mode 20, camera 2026-12-07 (front-on, keys pressed): reactive
+           cross - a press sends light out along the key's row and its grid
+           column in both directions; each key flashes as the front passes and
+           fades behind it (~4-key trail), the board is dark otherwise.
+           Front ~40 keys/s at speed 3 (whole row lit by 0.17 s, gone by ~0.5 s);
+           other speeds scaled by the firmware timing (110/95/80/50/20).
+           Multicolour: every key of the cross a random palette colour. */
+        perfect:     { label: 'Perfect', fn: (k) => {
+          const tab = TABLES[k.id];
+          const list = fxstate.crosses;
+          if (tab == null || !list || !list.length) return [activeColor, 0];
+          const row = Math.floor(tab / 21), col = tab % 21;
+          const v = 40 * 50 / MODE_TIMING.perfect[speed - 1];
+          let best = 0, seed = 0;
+          for (const c of list) {
+            let d;
+            if (c.row === row) d = Math.abs(col - c.col);
+            else if (c.col === col) d = Math.abs(row - c.row);
+            else continue;
+            const gap = (fxstate.realT - c.t) * v - d;
+            const b = gap < 0 ? Math.exp(-((gap / 0.6) ** 2)) : Math.exp(-gap / 4);
+            if (b > best) { best = b; seed = c.seed; }
+          }
+          let color = activeColor;
+          if (multicolour && best > 0) {
+            const pc = K631.PALETTE[Math.floor(rnd(tab * 3.7 + seed) * 7) % 7];
+            color = '#' + pc.map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+          }
+          return [color, best];
+        } },
+
+        perkey:      { label: 'Self-define', fn: (k) => [perKeyColors[k.id] || activeColor, 1] },
+        off:         { label: 'OFF',       fn: () => ['#000000', 0] },
+      };
+
+      // chips order — the board's modes first, then the paint tools
+      // the board's own order (Cfg.ini LedOpt1..21 / tc_led_mode1..22)
+      const EFFECT_ORDER = ['static', 'breathing', 'rainbow', 'blink', 'raindrops',
+        'rainbowWheel', 'waves', 'stars', 'shadow', 'snake', 'neonFlow', 'reactive',
+        'sineWave', 'sweep', 'windmill', 'waterfall', 'flowers', 'storm',
+        'collision', 'perfect', 'perkey', 'off'];
+
+      function buildEffectChips() {
+        const host = document.getElementById('effectPresets');
+        if (!host) return;
+        host.innerHTML = '';
+        for (const name of EFFECT_ORDER) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.dataset.effect = name;
+          b.setAttribute('aria-pressed', 'false');
+          b.className = 'effect-chip inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:text-on-surface hover:border-outline transition-colors cursor-pointer';
+          const span = document.createElement('span');
+          span.className = 'font-label text-label-sm';
+          span.textContent = FX[name].label;
+          b.appendChild(span);
+          b.addEventListener('click', () => setEffect(name));
+          host.appendChild(b);
+        }
+      }
+
+      // index of every key in reading order (for the snake)
+      fxstate.order = {};
+      keyElements.forEach((k, i) => { fxstate.order[k.id] = i; });
+
+      // ---------------------------------------------------------------- loop
+      /* Firmware timing (docs/EFFECTS.md): each animation step of a mode waits
+         TIMING[speed] frames, tables at 0x187B-0x18BB in the board's flash.
+         Camera (2026-12-07): breathing period = 0.0633 s * (T + 11.3) at every
+         speed (6.1 / 5.17 / 4.2 / 3.3 / 2.3 s), so one step costs T + 11.3
+         frames.  Every effect takes its own table's speed curve; the ones
+         not measured on camera keep their old look at UI speed 3. */
+      const T_ = (a, b, c, d, e) => [a, b, c, d, e];
+      const MODE_TIMING = {
+        breathing: T_(85, 70, 55, 40, 25), rainbow: T_(115, 100, 85, 60, 30),
+        blink: T_(110, 95, 80, 50, 20), raindrops: T_(110, 95, 80, 50, 20),
+        rainbowWheel: T_(40, 30, 15, 5, 1), waves: T_(110, 95, 80, 50, 20),
+        stars: T_(110, 95, 80, 50, 20), snake: T_(85, 70, 55, 40, 25),
+        neonFlow: T_(30, 24, 18, 12, 6), reactive: T_(85, 70, 55, 40, 15),
+        sineWave: T_(85, 70, 55, 40, 25), sweep: T_(85, 70, 55, 45, 35),
+        windmill: T_(85, 70, 55, 40, 25), waterfall: T_(60, 45, 30, 21, 12),
+        flowers: T_(60, 45, 30, 21, 12), storm: T_(85, 70, 55, 40, 25),
+        collision: T_(85, 70, 55, 40, 25), perfect: T_(110, 95, 80, 50, 20),
+      };
+      const STEP_EXTRA = 11.3;
+      /* seconds for one full cycle, measured on camera at some speed */
+      const stepCost = (fx, sp) => (MODE_TIMING[fx] || MODE_TIMING.breathing)[sp - 1] + STEP_EXTRA;
+      const cyclePeriod = (fx, k) => k * stepCost(fx, speed);
+      function renderLighting(now) {
+        fxstate.realT = now * 0.001;
+        fxstate.uiSpeed = speed;
+        const t = now * 0.001 * 1.45 * (stepCost(currentEffect, 3) / stepCost(currentEffect, speed));
+        /* real frame delta (seconds); the effects' t is speed-scaled, so
+           rate-based effects (the board's twinkle) need their own clock */
+        const dt = Math.min(0.1, Math.max(0.001, (now - (fxstate.lastNow || now)) / 1000));
+        fxstate.lastNow = now;
+        fxstate.dt = dt;
+        const hasRipple = rippleOrigin && (now - rippleOrigin.start < 900);
+        const rippleRadius = hasRipple ? ((now - rippleOrigin.start) / 900) * 65 : 0;
+        const def = FX[currentEffect] || FX.static;
+
+        for (const k of keyElements) {
+          let [color, bri] = def.fn(k, t, 3);
+
+          /* multicolour: colour-based effects walk the board's 7-colour
+             palette instead of the single brush colour */
+          if (currentEffect === 'shadow') {
+            /* the effect already picked a speed-seeded colour */
+          } else if (HUE_EFFECTS.has(currentEffect)) {
+            /* rainbow-drawn effects: multicolour keeps the rainbow; a single
+               colour runs the same motion in that colour (seen on the board
+               for rainbow wheel in green) */
+            if (!multicolour) {
+              const [r, g, b] = hexToRgb(color);
+              const h = rgbHue(r, g, b);
+              bri *= 0.15 + 0.85 * (0.5 + 0.5 * Math.cos(2 * Math.PI * h));
+              color = activeColor;
+            }
+          } else if (currentEffect === 'reactive' || currentEffect === 'sineWave' || currentEffect === 'sweep' || currentEffect === 'storm' || currentEffect === 'collision' || currentEffect === 'perfect') {
+            /* the effect picks its own palette colour */
+          } else if (multicolour && MULTI_PREVIEW_EFFECTS.has(currentEffect)) {
+            color = keyPaletteColor(k);
+          } else if (multicolour && currentEffect === 'perkey' && !perKeyColors[k.id]) {
+            color = keyPaletteColor(k);
+          }
+
+          bri = Math.max(0, Math.min(1, bri)) * brightness;
+          /* an LED this dim is off on the board: show it with no colour at
+             all (several effects keep a tiny floor for their idle keys) */
+          if (bri < 0.06) bri = 0;
+
+          if (hasRipple && currentEffect !== 'off') {
+            const dx = k.x - rippleOrigin.x;
+            const dy = (k.y - rippleOrigin.y) * 4;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (Math.abs(dist - rippleRadius) < 6) color = '#FFFFFF';
+          }
+
+          k.el.style.setProperty('--kb-brightness', bri.toFixed(3));
+          /* labels follow how bright an LED looks, not its power: sqrt */
+          k.el.style.setProperty('--kb-label', Math.sqrt(bri).toFixed(3));
+          k.el.style.setProperty('--rgb', color);
+          currentColors[k.id] = color;
+          currentFrame[k.id] = [color, bri];
+        }
+
+        requestAnimationFrame(renderLighting);
+      }
+
+      // Effect preset chips
+      function markEffect(name) {
+        document.querySelectorAll('.effect-chip').forEach((c) => {
+          const on = c.dataset.effect === name;
+          const quiet = on && name === 'off';   /* OFF: glow only, no accent */
+          c.setAttribute('aria-pressed', on ? 'true' : 'false');
+          c.classList.toggle('bg-primary', on && !quiet);
+          c.classList.toggle('text-on-primary', on && !quiet);
+          c.classList.toggle('border-primary', on && !quiet);
+          c.classList.toggle('bg-surface-container-high', !on || quiet);
+          c.classList.toggle('text-on-surface', on && quiet);
+          c.classList.toggle('text-on-surface-variant', !on);
+          c.classList.toggle('border-outline-variant', !on || quiet);
+          c.style.boxShadow = quiet ? '0 0 16px rgba(255,255,255,.28)' : '';
+        });
+        effectStatus.textContent = `${name.toUpperCase()} · ACTIVE`;
+        void document.body.offsetHeight;   /* force the chip repaint */
+      }
+
+      /* Snapshot what is on screen so per-key edits only touch the keys
+         you select and leave everything else alone. */
+      function snapshotPerKey() {
+        for (const k of keyElements) perKeyColors[k.id] = currentColors[k.id] || activeColor;
+      }
+
+      function setEffect(name) {
+        if (name === 'blink') {
+          setTimeout(demoFlash, 140);
+          activeKeyTelemetry.textContent = 'Flash away — click any key to emit a horizontal band';
+        }
+        if (name === 'perkey' && currentEffect !== 'perkey') snapshotPerKey();
+        if (name !== 'perkey') selection.clear();
+        currentEffect = name;
+        markEffect(name);
+        /* rainbow, windmill, waterfall, blossoming have no colour setting:
+           they always run the board's multicolour palette */
+        if (!effectUsesColor(name)) showMulticolour();
+        updateSelectionUI();
+        saveState();
+        scheduleApply();
+      }
+      function showMulticolour() {
+        multicolour = true;
+        hexReadout.textContent = 'MULTI';
+        if (hexInput) hexInput.value = '';
+        syncSwatchSelection();
+      }
+
+      /* selection is the brush target: click toggles, colours repaint it */
+      function toggleSelection(id) {
+        if (selection.has(id)) selection.delete(id);
+        else selection.add(id);
+        updateSelectionUI();
+      }
+
+      function updateSelectionUI() {
+        const active = currentEffect === 'perkey';
+        for (const k of keyElements) {
+          const on = active && selection.has(k.id);
+          k.el.classList.toggle('is-selected', on);
+          k.el.classList.toggle('is-faded', active && selection.size > 0 && !on);
+        }
+        if (active) {
+          activeKeyTelemetry.textContent = selection.size
+            ? `${selection.size} key${selection.size > 1 ? 's' : ''} selected — pick a colour; click a key again to deselect`
+            : 'Per-Key Paint — click keys to select them (a colour fills the board when nothing is selected)';
+        }
+      }
+
+      // mirror the physical keyboard onto the virtual keycaps
+      const CODE_KEYS = {
+        Escape: 'esc', Tab: 'tab', CapsLock: 'caps', Enter: 'enter',
+        Backspace: 'backspace', Space: 'space', ContextMenu: 'fn2',
+        ShiftLeft: 'lshift', ShiftRight: 'rshift',
+        ControlLeft: 'lctrl', AltLeft: 'lalt', AltRight: 'ralt',
+        MetaLeft: 'win', OSLeft: 'win',
+        ArrowLeft: 'left', ArrowDown: 'down', ArrowRight: 'right', ArrowUp: 'up',
+        PageUp: 'pgup', PageDown: 'pgdn', Delete: 'del',
+        Minus: 'minus', Equal: 'equal', BracketLeft: 'lbracket',
+        BracketRight: 'rbracket', Backslash: 'backslash', Semicolon: 'semi',
+        Quote: 'quote', Comma: 'comma', Period: 'period', Slash: 'slash',
+        Backquote: 'tilde'
+      };
+      function keyIdFromEvent(ev) {
+        const code = ev.code || '';
+        if (/^Key[A-Z]$/.test(code)) return code.slice(3).toLowerCase();
+        if (/^Digit[0-9]$/.test(code)) return code.slice(5);
+        return CODE_KEYS[code] || null;
+      }
+      const keyById = {};
+      keyElements.forEach(k => { keyById[k.id] = k; });
+      function editableTarget(el) {
+        const tag = (el && el.tagName || '').toLowerCase();
+        return tag === 'input' || tag === 'textarea' || tag === 'select' || !!(el && el.isContentEditable);
+      }
+      const NAV_KEYS = new Set(['Space','Tab','ArrowUp','ArrowDown','ArrowLeft','ArrowRight',
+                               'PageUp','PageDown','Backspace','Delete','Home','End']);
+      function setPhysicalPressed(id, on) {
+        const k = keyById[id];
+        if (k) k.el.classList.toggle('is-pressed', on);
+      }
+      document.addEventListener('keydown', (ev) => {
+        if (daemonFeed || ev.isComposing) return;
+        const id = keyIdFromEvent(ev);
+        if (!id) return;
+        if (!editableTarget(ev.target) && NAV_KEYS.has(ev.code)) ev.preventDefault();
+        setPhysicalPressed(id, true);
+        keyReact(id);
+      });
+      document.addEventListener('keyup', (ev) => {
+        if (daemonFeed) return;
+        const id = keyIdFromEvent(ev);
+        if (id) { setPhysicalPressed(id, false); keyRelease(id); }
+      });
+      const releaseAllKeys = () => keyElements.forEach(k => k.el.classList.remove('is-pressed'));
+      window.addEventListener('blur', releaseAllKeys);
+      document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAllKeys(); });
+
+      // daemon key feed: normal keys, Fn and Fn combos, even when the page is
+      // not focused (the browser cannot see Fn/vendor reports at all)
+      let daemonKeySeq = 0, daemonFeed = false, keyFeedMisses = 0;
+      let fnHeld = false, fn2Held = false;
+
+      /* one event, from either the SSE stream or the polling fallback */
+      function applyKeyEvent(ev){
+          if (ev.type === 'down'){
+            if (ev.key === 'fn') fnHeld = true;
+            if (ev.key === 'fn2') fn2Held = true;
+            setPhysicalPressed(ev.key, true);
+            keyReact(ev.key);
+          } else if (ev.type === 'up'){
+            if (ev.key === 'fn') fnHeld = false;
+            if (ev.key === 'fn2') fn2Held = false;
+            setPhysicalPressed(ev.key, false);
+            keyRelease(ev.key);
+          } else if (ev.type === 'combo'){
+            if (!fnHeld){
+              setPhysicalPressed('fn', true);
+              setTimeout(() => { if (!fnHeld) setPhysicalPressed('fn', false); }, 420);
+            }
+            setPhysicalPressed(ev.key, true);
+            keyReact(ev.key);
+            setTimeout(() => { setPhysicalPressed(ev.key, false); keyRelease(ev.key); }, 200);
+          } else if (ev.type === 'combo2'){
+            if (!fn2Held){
+              setPhysicalPressed('fn2', true);
+              setTimeout(() => { if (!fn2Held) setPhysicalPressed('fn2', false); }, 420);
+            }
+            setPhysicalPressed(ev.key, true);
+            keyReact(ev.key);
+            setTimeout(() => { setPhysicalPressed(ev.key, false); keyRelease(ev.key); }, 240);
+          } else if (ev.type === 'levels'){
+            const d = ev.data || {};
+            if (typeof d.brightness === 'number'){
+              brightness = Math.max(0, Math.min(1, d.brightness));
+              brightnessSlider.value = Math.round(brightness * 100);
+              brightnessValue.textContent = Math.round(brightness * 100) + '%';
+            }
+            if (typeof d.speed === 'number'){
+              speed = Math.max(1, Math.min(5, d.speed));
+              speedSlider.value = String(Math.round(speed));
+              speedValue.textContent = Math.round(speed) + ' / 5';
+            }
+          } else if (ev.type === 'board'){
+            /* the board moved on its own (Fn combo): drop a pending apply
+               that still carries the previous effect, or it would
+               overwrite the change; allow re-applying the same look */
+            if (applyTimer) { clearTimeout(applyTimer); applyTimer = null; }
+            lastApply = '';
+            applyBoardState(ev.data || {});
+          } else if (ev.type === 'raw'){
+            showToast('Unmapped key report: ' + ev.key);
+          }
+      }
+
+      /* board events (ui/k631.js): key presses, Fn combos and the board's own
+         state changes arrive here, pushed, from WebHID or the bridge */
+      onBoard((ev) => {
+        if (ev.type === 'connected') {
+          daemonFeed = ev.kind === 'bridge';   /* the bridge sees keys even when the tab is not focused */
+          readBack(true);
+          loadMacros();
+          return;
+        }
+        if (ev.type === 'device') { if (ev.connected) readBack(true); return; }
+        applyKeyEvent(ev);
+      });
+
+      // chips are generated by buildEffectChips()
+
+      // ---- colour wheel ----
+      const wheel = document.getElementById('colorWheel');
+      const hueKnob = document.getElementById('hueKnob');
+      const svKnob = document.getElementById('svKnob');
+      const hexInput = document.getElementById('hexInput');
+      let hsv = { h: 345, s: 0.85, v: 0.88 };
+
+      function hsvToHex(h, s, v) {
+        const c = v * s, x = c * (1 - Math.abs(((h / 60) % 2) - 1)), m = v - c;
+        let r = 0, g = 0, b = 0;
+        if (h < 60) { r = c; g = x; }
+        else if (h < 120) { r = x; g = c; }
+        else if (h < 180) { g = c; b = x; }
+        else if (h < 240) { g = x; b = c; }
+        else if (h < 300) { r = x; b = c; }
+        else { r = c; b = x; }
+        const to = (n) => Math.round((n + m) * 255).toString(16).padStart(2, '0');
+        return ('#' + to(r) + to(g) + to(b)).toUpperCase();
+      }
+
+      function hexToHsv(hex) {
+        const t = hex.replace('#', '');
+        const r = parseInt(t.slice(0, 2), 16) / 255;
+        const g = parseInt(t.slice(2, 4), 16) / 255;
+        const b = parseInt(t.slice(4, 6), 16) / 255;
+        const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+        let h = 0;
+        if (d) {
+          if (max === r) h = ((g - b) / d) % 6;
+          else if (max === g) h = (b - r) / d + 2;
+          else h = (r - g) / d + 4;
+          h *= 60;
+          if (h < 0) h += 360;
+        }
+        return { h, s: max ? d / max : 0, v: max };
+      }
+
+      /* effects whose preview follows the brush colour (everything else is
+         already hue-driven, so multicolour changes nothing there) */
+      /* effects that take a colour: the vendor's Cfg.ini LedOptN colour flag
+         (K631.MODE_CAPS) - every mode but rainbow, windmill, waterfall,
+         blossoming; on the board, mode 6 really runs in the chosen colour */
+      const MULTI_PREVIEW_EFFECTS = new Set(K631.MODES.filter((m, i) => K631.MODE_CAPS[i] && K631.MODE_CAPS[i][2]));
+
+      const CUSTOM_COLORS_KEY = 'k631.customColours';
+      let customColors = [];
+      try {
+        const saved = JSON.parse(localStorage.getItem(CUSTOM_COLORS_KEY) || '[]');
+        if (Array.isArray(saved)) {
+          customColors = saved
+            .filter((h) => typeof h === 'string' && /^#[0-9a-fA-F]{6}$/.test(h))
+            .map((h) => h.toUpperCase())
+            .slice(-18);
+        }
+      } catch (e) { customColors = []; }
+
+      function syncSwatchSelection(allowNearest) {
+        const all = Array.from(document.querySelectorAll('#presets .color-swatch, #customPresets .color-swatch'));
+        let chosen = null;
+        if (!multicolour) {
+          chosen = all.find((sw) => (sw.dataset.color || '').toUpperCase() === activeColor) || null;
+          if (!chosen && allowNearest && all.length) {
+            /* the board rounds custom colours to its 7-slot palette; mark the
+               closest card so Read never highlights the previous colour */
+            const target = hexToRgb(activeColor);
+            let best = Infinity;
+            for (const sw of all) {
+              const c = hexToRgb(sw.dataset.color);
+              const d = (c[0] - target[0]) ** 2 + (c[1] - target[1]) ** 2 + (c[2] - target[2]) ** 2;
+              if (d < best) { best = d; chosen = sw; }
+            }
+          }
+        }
+        all.forEach((sw) => {
+          const sel = sw === chosen;
+          sw.classList.toggle('border-2', sel);
+          sw.classList.toggle('border-on-surface', sel);
+          sw.classList.toggle('border', !sel);
+          sw.classList.toggle('border-outline-variant', !sel);
+        });
+        const card = document.getElementById('multiSwatch');
+        if (card) {
+          card.setAttribute('aria-pressed', multicolour ? 'true' : 'false');
+          card.classList.toggle('border-primary', multicolour);
+          card.classList.toggle('border-outline-variant', !multicolour);
+        }
+        const state = document.getElementById('multiSwatchState');
+        if (state) state.textContent = multicolour ? 'on' : '';
+      }
+
+      function setActiveColor(hex) {
+        activeColor = hex.toUpperCase();
+        multicolour = false;
+        hexReadout.textContent = activeColor;
+        if (hexInput && hexInput.value.toUpperCase() !== activeColor) hexInput.value = activeColor;
+        syncSwatchSelection();
+      }
+
+      function selectMulticolour() {
+        multicolour = true;
+        hexReadout.textContent = 'MULTI';
+        if (hexInput) hexInput.value = '';
+        syncSwatchSelection();
+        saveState();
+        scheduleApply();
+        showToast('Multicolour — the board cycles its 7-colour palette');
+      }
+
+      function renderCustomColors() {
+        const host = document.getElementById('customPresets');
+        if (!host) return;
+        host.innerHTML = '';
+        customColors.forEach((hex) => {
+          const sw = document.createElement('button');
+          sw.type = 'button';
+          sw.className = 'color-swatch aspect-square rounded-sm border border-outline-variant cursor-pointer';
+          sw.style.background = hex;
+          sw.dataset.color = hex;
+          sw.title = hex + ' — click to use, Shift-click to remove';
+          sw.setAttribute('aria-label', hex);
+          host.appendChild(sw);
+        });
+        const add = document.createElement('button');
+        add.type = 'button';
+        add.id = 'saveColourTile';
+        add.className = 'aspect-square rounded-sm border border-dashed border-outline-variant ' +
+          'text-on-surface-variant hover:text-on-surface hover:border-outline cursor-pointer ' +
+          'font-label text-title-sm flex items-center justify-center';
+        add.textContent = '\uff0b';
+        add.title = 'Save the current colour to the palette';
+        add.setAttribute('aria-label', 'Save current colour to palette');
+        host.appendChild(add);
+        syncSwatchSelection();
+      }
+
+      function saveCurrentColor() {
+        if (multicolour) {
+          showToast('Pick a solid colour before saving it');
+          return;
+        }
+        const hex = activeColor.toUpperCase();
+        if (customColors.includes(hex)) {
+          showToast(hex + ' is already in the palette');
+          return;
+        }
+        customColors.push(hex);
+        if (customColors.length > 18) customColors.shift();
+        try { localStorage.setItem(CUSTOM_COLORS_KEY, JSON.stringify(customColors)); } catch (e) {}
+        renderCustomColors();
+        showToast('Saved ' + hex + ' to the palette');
+      }
+
+      function removeCustomColor(hex) {
+        hex = hex.toUpperCase();
+        customColors = customColors.filter((c) => c !== hex);
+        try { localStorage.setItem(CUSTOM_COLORS_KEY, JSON.stringify(customColors)); } catch (e) {}
+        renderCustomColors();
+        showToast('Removed ' + hex + ' from the palette');
+      }
+
+      function paintWheel() {
+        const size = wheel.clientWidth || 150;
+        const r = size / 2, ring = r - 7.5;
+        const a = hsv.h * Math.PI / 180;
+        hueKnob.style.left = (r + ring * Math.sin(a)) + 'px';
+        hueKnob.style.top = (r - ring * Math.cos(a)) + 'px';
+        hueKnob.style.background = hsvToHex(hsv.h, 1, 1);
+        const inset = 35, inner = size - inset * 2;
+        svKnob.style.left = (inset + hsv.s * inner) + 'px';
+        svKnob.style.top = (inset + (1 - hsv.v) * inner) + 'px';
+        svKnob.style.background = hsvToHex(hsv.h, hsv.s, hsv.v);
+        wheel.style.setProperty('--hue', hsv.h);
+      }
+
+      // effects that actually consume the brush colour; the rest are hue-based
+      const COLOR_EFFECTS = new Set([...MULTI_PREVIEW_EFFECTS, 'perkey']);
+      /* colour-capable effects whose preview draws hues */
+      const HUE_EFFECTS = new Set(['rainbowWheel', 'neonFlow', 'perfect']);
+      function rgbHue(r, g, b) {
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b), d = mx - mn;
+        if (!d) return 0;
+        const h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+        return ((h / 6) + 1) % 1;
+      }
+
+      function commitColor() {
+        setActiveColor(hsvToHex(hsv.h, hsv.s, hsv.v));
+        paintWheel();
+        if (currentEffect === 'perkey') {
+          if (selection.size) {
+            for (const id of selection) perKeyColors[id] = activeColor;
+          } else {
+            for (const k of keyElements) perKeyColors[k.id] = activeColor;
+          }
+        }
+        if (!COLOR_EFFECTS.has(currentEffect)) setEffect('static');
+        saveState();
+        scheduleApply();
+      }
+
+      const SV_INSET = 35;
+
+      function pickAt(e, mode) {
+        const rect = wheel.getBoundingClientRect();
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        const size = rect.width, inner = size - SV_INSET * 2;
+        if (mode === 'sv') {
+          hsv.s = Math.min(1, Math.max(0, (x - SV_INSET) / inner));
+          hsv.v = Math.min(1, Math.max(0, 1 - (y - SV_INSET) / inner));
+        } else {
+          const ang = Math.atan2(x - size / 2, size / 2 - y) * 180 / Math.PI;
+          hsv.h = (ang + 360) % 360;
+        }
+        commitColor();
+      }
+
+      /* the widget you grabbed decides for the whole drag */
+      let dragMode = null;
+      function modeAt(e) {
+        const rect = wheel.getBoundingClientRect();
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        const inner = rect.width - SV_INSET * 2;
+        const inSv = x >= SV_INSET && x <= SV_INSET + inner
+                  && y >= SV_INSET && y <= SV_INSET + inner;
+        return inSv ? 'sv' : 'hue';
+      }
+
+      wheel.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        dragMode = modeAt(e);
+        wheel.setPointerCapture?.(e.pointerId);
+        pickAt(e, dragMode);
+      });
+      wheel.addEventListener('pointermove', (e) => { if (dragMode) { e.preventDefault(); pickAt(e, dragMode); } });
+      wheel.addEventListener('dragstart', (e) => e.preventDefault());
+      window.addEventListener('pointerup', () => { dragMode = null; });
+      window.addEventListener('pointercancel', () => { dragMode = null; });
+
+      hexInput.addEventListener('change', () => {
+        const v = hexInput.value.trim().replace('#', '');
+        if (/^[0-9a-fA-F]{6}$/.test(v)) {
+          hsv = hexToHsv('#' + v);
+          commitColor();
+        } else {
+          hexInput.value = activeColor;
+        }
+      });
+
+      /* one delegated handler covers presets, custom swatches, the save tile
+         and the multicolour card (custom swatches are re-rendered) */
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('#saveColourTile, #saveColourBtn')) {
+          e.preventDefault();
+          saveCurrentColor();
+          return;
+        }
+        if (e.target.closest('#multiSwatch')) {
+          e.preventDefault();
+          selectMulticolour();
+          return;
+        }
+        const swatch = e.target.closest('.color-swatch');
+        if (swatch && swatch.dataset.color) {
+          if (e.shiftKey && swatch.closest('#customPresets')) {
+            removeCustomColor(swatch.dataset.color);
+            return;
+          }
+          hsv = hexToHsv(swatch.dataset.color);
+          commitColor();
+        }
+      });
+
+      hsv = hexToHsv(activeColor);
+      paintWheel();
+
+      // Zone quick-paint: only the selected keys change, the rest is kept
+      document.querySelectorAll('.zone-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const zone = btn.dataset.zone;
+          if (zone === 'reset') {
+            perKeyColors = {};
+            selection.clear();
+            updateSelectionUI();
+            activeKeyTelemetry.textContent = 'Per-key map cleared — all keys use the active colour';
+            return;
+          }
+          setEffect('perkey');
+          const targets = zone === 'wasd' ? ['w', 'a', 's', 'd']
+                                          : ['up', 'down', 'left', 'right'];
+          const allSelected = targets.every((id) => selection.has(id));
+          targets.forEach((id) => {
+            if (allSelected) selection.delete(id);
+            else selection.add(id);
+          });
+          updateSelectionUI();
+          saveState();
+          activeKeyTelemetry.textContent = allSelected
+            ? `${zone.toUpperCase()} deselected`
+            : `${zone.toUpperCase()} preselected — pick a colour`;
+        });
+      });
+
+      // Sliders
+      brightnessSlider.addEventListener('input', (e) => {
+        const val = Number(e.target.value);
+        brightness = val / 100;
+        brightnessValue.textContent = `${val}%`;
+        saveState();
+      });
+      brightnessSlider.addEventListener('change', () => scheduleApply(200));
+
+      speedSlider.addEventListener('input', (e) => {
+        speed = Number(e.target.value);
+        speedValue.textContent = `${speed} / 5`;
+        saveState();
+      });
+      speedSlider.addEventListener('change', () => scheduleApply(200));
+
+      // The keyboard keeps its 1060px design and scales to the available width
+      function fitKeyboard() {
+        const stage = document.getElementById('kbStage');
+        const chassis = document.getElementById('k631Chassis');
+        if (!stage || !chassis) return;
+        const scale = Math.max(0.4, Math.min(2.0, stage.clientWidth / 1060));
+        chassis.style.transform = `scale(${scale})`;
+        stage.style.height = (chassis.offsetHeight * scale) + 'px';
+      }
+      window.addEventListener('resize', fitKeyboard);
+      // ------------------------------------------------- daemon state (shared)
+      function apiUrl(path) { return (typeof API === 'string' ? API : '') + path; }
+
+      function rgbToHex(c) {
+        const to = (n) => Math.max(0, Math.min(255, Math.round(n))).toString(16).padStart(2, '0');
+        return ('#' + to(c[0]) + to(c[1]) + to(c[2])).toUpperCase();
+      }
+
+      let applyTimer = null, lastApply = '';
+
+      function boardPayload(){
+        const p = {
+          effect: currentEffect,
+          color: multicolour ? null : hexToRgb(activeColor),
+          multicolour,
+          brightness,
+          speed,
+        };
+        if (currentEffect === 'perkey') {    /* what the preview shows, key by key */
+          p.perkey = {};
+          for (const k of keyElements) p.perkey[k.id] = perKeyColors[k.id] || activeColor;
+        }
+        return p;
+      }
+
+      /* Apply a state reported by the board (readback, apply response or an
+         Fn mode change).  keepColor keeps the picked brush colour because the
+         board rounds a custom colour to its nearest of the 7 palette entries. */
+      /* Does this mode actually use the brush colour?  Rainbow and the other
+         hue-driven modes ignore it, so reading them must not overwrite the
+         solid/multicolour choice the user made for the colour-based modes. */
+      function effectUsesColor(name) {
+        return MULTI_PREVIEW_EFFECTS.has(name) || name === 'perkey';
+      }
+
+      function applyBoardState(st, keepColor) {
+        if (!st || typeof st !== 'object') return;
+        if (st.mode && FX[st.mode]) {
+          currentEffect = st.mode;
+          markEffect(st.mode);
+          updateSelectionUI();
+        }
+        if (!effectUsesColor(st.mode || currentEffect)) showMulticolour();
+        else {
+          if (st.color_index === 7 || st.multicolour === true) {
+            multicolour = true;
+            hexReadout.textContent = 'MULTI';
+            syncSwatchSelection();
+          } else if (!keepColor && Array.isArray(st.color) && st.color.length === 3) {
+            const hex = rgbToHex(st.color);
+            activeColor = hex;
+            hsv = hexToHsv(hex);
+            multicolour = false;
+            hexReadout.textContent = hex;
+            if (hexInput) hexInput.value = hex;
+            syncSwatchSelection(true);
+            paintWheel();
+          }
+        }
+        if (typeof st.brightness === 'number') {
+          const b = Math.max(0, Math.min(4, st.brightness));
+          brightness = b / 4;
+          brightnessSlider.value = Math.round(brightness * 100);
+          brightnessValue.textContent = Math.round(brightness * 100) + '%';
+        }
+        if (typeof st.speed === 'number') {
+          speed = Math.max(1, Math.min(5, st.speed + 1));
+          speedSlider.value = String(Math.round(speed));
+          speedValue.textContent = Math.round(speed) + ' / 5';
+        }
+      }
+
+      /* Every change is stored on the board the way the vendor app does it:
+         read the settings page, patch this effect, write it back (live, no
+         replug), confirm by reading it again. */
+      function scheduleApply(delay){
+        if (!board) return;
+        const payload = boardPayload();
+        const key = JSON.stringify(payload);
+        if (key === lastApply) return;
+        clearTimeout(applyTimer);
+        applyTimer = setTimeout(async () => {
+          applyTimer = null;
+          const el = document.getElementById('applyState');
+          try {
+            const st = await boardApply(payload);
+            lastApply = key;
+            applyBoardState(st, true);
+            if (el) el.textContent = 'applied';
+          } catch (e) {
+            if (el) el.textContent = 'error';
+            showToast('Apply failed: ' + e.message);
+          }
+        }, typeof delay === 'number' ? delay : 400);
+      }
+
+      async function readBack(silent){
+        const el = document.getElementById('applyState');
+        try {
+          const st = await boardRead();
+          if (st.mode === 'perkey') {
+            const pk = await boardReadPerKey();
+            perKeyColors = {};
+            for (const [id, rgb] of Object.entries(pk)) perKeyColors[id] = rgbToHex(rgb);
+          }
+          applyBoardState(st);
+          lastApply = JSON.stringify(boardPayload());
+          if (el) el.textContent = 'read';
+          if (silent !== true) showToast('Read from keyboard: ' + (st.mode || '?') + ' · '
+                    + (multicolour ? 'multicolour' : activeColor));
+        } catch (e) {
+          if (el) el.textContent = 'read failed';
+          if (silent !== true) showToast('Read failed: ' + e.message);
+        }
+      }
+      const readBackBtn = document.getElementById('readBack');
+      if (readBackBtn) readBackBtn.onclick = () => readBack(false);
+
+      /* view-only preferences (per-key paint) stay in this browser; the
+         effect itself always comes from the keyboard */
+      function statePayload() {
+        const perkey = {};
+        for (const k of keyElements) {
+          if (perKeyColors[k.id]) perkey[String(SLOTS[k.id])] = hexToRgb(perKeyColors[k.id]);
+        }
+        return { perkey };
+      }
+      function saveState() {
+        try { localStorage.setItem('k631.view', JSON.stringify(statePayload())); } catch (e) {}
+      }
+      async function loadRemoteState() {
+        try {
+          const v = JSON.parse(localStorage.getItem('k631.view') || '{}');
+          if (v.perkey && typeof v.perkey === 'object') {
+            perKeyColors = {};
+            for (const k of keyElements) {
+              const c = v.perkey[String(SLOTS[k.id])];
+              if (c) perKeyColors[k.id] = rgbToHex(c);
+            }
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      async function loadMacros(){
+        const host = document.getElementById('macroRows');
+        if (!host) return;
+        let macros;
+        try { macros = await boardMacros(); }
+        catch (e) { host.textContent = board ? 'read failed: ' + e.message : 'connect the keyboard to read macros'; return; }
+        host.innerHTML = '';
+        macros.forEach((txt, i) => {
+          const row = document.createElement('div'); row.className = 'flex items-center gap-2';
+          const lbl = document.createElement('span'); lbl.className = 'w-5 text-on-surface-variant'; lbl.textContent = 'G' + (i + 1);
+          const inp = document.createElement('input');
+          inp.value = (txt || '').replace(/\n$/, '');
+          inp.placeholder = 'empty';
+          inp.title = 'letters, digits and spaces; end with Enter: tick the box';
+          inp.className = 'flex-1 min-w-0 px-2 py-1 rounded bg-surface-container-high border border-outline-variant text-on-surface';
+          const ent = document.createElement('input');
+          ent.type = 'checkbox'; ent.checked = /\n$/.test(txt || ''); ent.title = 'press Enter at the end';
+          const btn = document.createElement('button');
+          btn.textContent = 'save';
+          btn.className = 'px-2 py-1 rounded border border-outline-variant hover:border-outline cursor-pointer';
+          btn.onclick = async () => {
+            btn.disabled = true;
+            try {
+              await boardWriteMacro(i + 1, inp.value + (ent.checked ? '\n' : ''));
+              showToast('G' + (i + 1) + ' saved on the keyboard');
+            } catch (e) { showToast('Save failed: ' + e.message); }
+            btn.disabled = false;
+          };
+          row.append(lbl, inp, ent, btn);
+          host.appendChild(row);
+        });
+      }
+
+      const saveOnboardBtn = document.getElementById('saveOnboard');
+      if (saveOnboardBtn) saveOnboardBtn.addEventListener('click', () => { lastApply = ''; scheduleApply(0); });
+
+      function applyUiState() {
+        brightnessSlider.value = Math.round(brightness * 100);
+        brightnessValue.textContent = Math.round(brightness * 100) + '%';
+        speedSlider.value = String(Math.round(speed));
+        speedValue.textContent = Math.round(speed) + ' / 5';
+        if (multicolour) {
+          hexReadout.textContent = 'MULTI';
+          syncSwatchSelection();
+        } else {
+          setActiveColor(activeColor);
+          syncSwatchSelection(true);   /* board colours snap to the nearest card */
+        }
+        paintWheel();
+        markEffect(currentEffect);
+        updateSelectionUI();
+      }
+
+      buildEffectChips();
+      renderCustomColors();
+      applyUiState();
+
+      let loopStarted = false;
+      function startLoop() {
+        if (loopStarted) return;
+        loopStarted = true;
+        requestAnimationFrame(renderLighting);
+      }
+      loadRemoteState().then((ok) => {
+        if (ok) applyUiState();
+        startLoop();            /* the daemon is paused after our first frame */
+      });
+      setTimeout(startLoop, 500);   /* no daemon: start anyway */
+
+      const dbgEffect = new URLSearchParams(location.search).get('effect');
+      if (dbgEffect) setEffect(dbgEffect);
+      const dbgSel = new URLSearchParams(location.search).get('sel');
+      if (dbgSel) {
+        setEffect('perkey');
+        dbgSel.split(',').forEach((id) => selection.add(id));
+        updateSelectionUI();
+      }
+      requestAnimationFrame(fitKeyboard);
+      setTimeout(fitKeyboard, 250);
+      setTimeout(fitKeyboard, 800);
+
+      // Connectivity Mode Toggle
+      const modes = ['2.4G · 1000Hz', 'BT 5.0 · CH1', 'USB-C · WIRED'];
+      let modeIdx = 0;
+      modeBadge.addEventListener('click', () => {
+        modeIdx = (modeIdx + 1) % modes.length;
+        modeBadgeText.textContent = modes[modeIdx];
+      });
+
+    })();
+  </script>
+
+
+</body></html>

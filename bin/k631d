@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# k631d: HID bridge for browsers without WebHID (Firefox, Zen). See k631/bridge.py.
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec env PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 -m k631.bridge "$@"

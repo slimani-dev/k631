@@ -1,0 +1,6 @@
+# Redragon Castor K631 PRO (SinoWealth 258a:0049) - vendor HID interface
+# Gives the local user access to the vendor control interface (IF1) so the
+# CLI / daemon can send LED frames without root.
+#   plugdev  - Debian/Ubuntu style
+#   uaccess  - grants the logged-in seat user on systemd distros
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="258a", ATTRS{idProduct}=="0049", MODE="0660", GROUP="plugdev", TAG+="uaccess"

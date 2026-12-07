@@ -1,0 +1,12 @@
+[Unit]
+Description=k631d - HID bridge for the K631 PRO (Firefox/Zen; forwards reports only)
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=@HERE@/bin/k631d
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=default.target

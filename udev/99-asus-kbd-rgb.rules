@@ -1,0 +1,5 @@
+# OpenRGB writes these two sysfs files to control the ASUS TUF laptop
+# keyboard backlight. They are root-only by default, so OpenRGB (running as
+# the desktop user) gets a NULL FILE* and segfaults. Give "plugdev" write
+# access so the ASUS TUF Laptop controller works.
+SUBSYSTEM=="leds", KERNEL=="asus::kbd_backlight", RUN+="/usr/bin/chgrp plugdev /sys/devices/platform/asus-nb-wmi/leds/asus::kbd_backlight/kbd_rgb_mode", RUN+="/usr/bin/chmod 0660 /sys/devices/platform/asus-nb-wmi/leds/asus::kbd_backlight/kbd_rgb_mode", RUN+="/usr/bin/chgrp plugdev /sys/devices/platform/asus-nb-wmi/leds/asus::kbd_backlight/brightness", RUN+="/usr/bin/chmod 0660 /sys/devices/platform/asus-nb-wmi/leds/asus::kbd_backlight/brightness"

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Launcher for the k631 package from this checkout (no install needed).
+set -euo pipefail
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec env PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}" python3 -m k631 "$@"

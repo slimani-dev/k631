@@ -21,8 +21,9 @@ official driver and is documented in [`docs/PROTOCOL.md`](docs/PROTOCOL.md).
   keyboard through **WebHID**; Firefox/Zen go through `k631d`, a tiny bridge
   that only forwards HID reports. All protocol logic is one file
   (`ui/k631.js`) used by both.
-- **OpenRGB integration** — an optional E1.31 bridge that exposes the keyboard
-  to OpenRGB, including its Effects plugin.
+- **OpenRGB integration** — a native OpenRGB plugin (`openrgb-plugin/`) with
+  per-key Direct mode plus the board's 20 built-in effects (speed, brightness,
+  colour), or the older E1.31 bridge (Direct mode only).
 
 ## Requirements
 

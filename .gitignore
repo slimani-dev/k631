@@ -6,3 +6,7 @@ build/
 dist/
 *.egg-info/
 .DS_Store
+
+# OpenRGB plugin build output
+openrgb-plugin/*.so
+openrgb-plugin/moc_*.cpp
